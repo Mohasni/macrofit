@@ -72,7 +72,7 @@ L'interface s'adapte au téléphone :
 
 - [x] Profil, cibles, journal alimentaire, suivi du poids
 - [x] Espace coach : effectif, alertes, commentaires, plans
-- [ ] Administration des comptes *(en cours)*
+- [x] Administration des comptes
 - [ ] Messagerie coach et athlète
 - [ ] Recettes, planification de la semaine, liste de courses en PDF
 - [ ] Application mobile avec React Native et Expo
@@ -82,6 +82,6 @@ L'interface s'adapte au téléphone :
 
 **Mohamed Hasni** · Concepteur Développeur d'Applications (titre RNCP niveau 6) · Licence Informatique · Objectif : Cloud et DevOps
 
-Le sujet de départ vient de ma formation. J'ai utilisé l'IA comme aide au développement.
+Le sujet de départ vient de ma formation. J'ai conçu le projet, fait les choix et testé l'application. Le code est en grande partie produit par [mon agent IA](https://github.com/Mohasni/agence-ia-v2), que j'ai construit et que j'encadre.
 
 © 2026 Mohamed Hasni, tous droits réservés. Voir [LICENSE](LICENSE).
