@@ -1,10 +1,10 @@
 # MacroFit
 
-> Application web de suivi nutritionnel pour sportifs et leurs coachs : cibles calculées, journal alimentaire, scan de code-barres, graphiques et suivi à distance.
+> Application web et mobile de suivi nutritionnel pour sportifs et leurs coachs : cibles calculées, journal alimentaire, scan de code-barres, recettes, semaine de repas et suivi à distance.
 
 ![Tableau de bord de l'athlète](captures/tableau-de-bord.png)
 
-**English summary.** MacroFit is a full-stack nutrition tracker for athletes and coaches, built with Java 21 / Spring Boot 4, React 19 / TypeScript, PostgreSQL and Keycloak. This repository is a showcase: design work, architecture, screenshots and a few code samples. The full source code is private because the product is meant to go live.
+**English summary.** MacroFit is a full-stack nutrition tracker for athletes and coaches, built with Java 21 / Spring Boot 4, React 19 / TypeScript, React Native / Expo, PostgreSQL and Keycloak. This repository is a showcase: design work, architecture, screenshots and a few code samples. The full source code is private because the product is meant to go live.
 
 > **Dépôt vitrine.** Le code complet est privé, car MacroFit est destiné à être mis en ligne. On trouve ici la conception, l'architecture, des captures et quelques extraits de code choisis.
 
@@ -16,19 +16,21 @@
 |---|---|
 | **Le besoin** | Un sportif veut connaître ses cibles et noter ses repas en quelques secondes ; un coach veut suivre tous ses athlètes au même endroit |
 | **Utilisateurs** | Athlète, coach, administrateur |
-| **Statut** | En développement : suivi de l'athlète et cœur de l'espace coach terminés |
-| **Tests** | 427 côté API, 254 côté interface, 213 dans un vrai navigateur (fin du sprint 6, décembre 2026) |
+| **Statut** | Application web codée en entier, corrections après essais en cours. Application mobile codée, à essayer sur un vrai téléphone. Pas encore en ligne |
+| **Tests** | 842 côté API, 697 côté site, 253 côté mobile, plus de 550 dans un vrai navigateur (fin du sprint 11, décembre 2026) |
 
 ## Stack technique
 
 | Rôle | Technologies |
 |---|---|
-| **Back-end** | Java 21, Spring Boot 4, Spring Security (OAuth2 Resource Server), Spring Data JPA, MapStruct, Bean Validation, Caffeine |
-| **Front-end** | React 19, TypeScript strict, Vite 7, Tailwind CSS 4, TanStack Query, React Hook Form, Zod, Recharts |
+| **Back-end** | Java 21, Spring Boot 4, Spring Security (OAuth2 Resource Server), Spring Data JPA, WebSocket (STOMP), MapStruct, Bean Validation, Caffeine, OpenPDF |
+| **Front-end** | React 19, TypeScript strict, Vite 7, Tailwind CSS 4, TanStack Query, React Hook Form, Zod, Recharts, dnd-kit |
+| **Mobile** | React Native, Expo, Expo Router, NativeWind, TanStack Query |
 | **Données** | PostgreSQL 17, migrations Liquibase |
 | **Authentification** | Keycloak 26, OpenID Connect avec PKCE |
-| **Tests** | JUnit, Testcontainers, Vitest, Testing Library, Playwright |
+| **Tests** | JUnit, Testcontainers, Vitest, Jest, Testing Library, Playwright |
 | **Qualité et sécurité** | oxlint, Prettier, OWASP ZAP, Trivy, npm audit |
+| **Intégration continue** | GitHub Actions : construction, tests et images Docker à chaque envoi |
 | **Outils** | Docker Compose, OpenAPI (springdoc), Git, GitHub Projects |
 
 ## Ce que fait l'application
@@ -36,20 +38,37 @@
 **Pour l'athlète**
 - cibles de calories et de macronutriments calculées selon le profil et l'objectif (prise de masse, sèche, maintien, recomposition) ;
 - journal par repas, recherche d'aliments dans [Open Food Facts](https://fr.openfoodfacts.org), scan de code-barres, favoris, duplication d'un repas ou d'une journée ;
-- suivi du poids et graphiques sur 7, 30 ou 90 jours, avec les phases d'entraînement affichées derrière les courbes.
+- suivi du poids et graphiques sur 7, 30 ou 90 jours, avec les phases d'entraînement affichées derrière les courbes ;
+- recettes personnelles ou publiques, avec notes et valeurs calculées par portion ;
+- semaine de repas à organiser par glisser-déposer, puis liste de courses générée et exportée en PDF.
 
 **Pour le coach**
 - invitation d'un athlète par email, avec accord obligatoire de l'athlète ;
 - liste des athlètes avec dernière pesée, dernier repas et respect des calories sur 7 jours ;
-- alerte quand un athlète décroche, cibles ajustées à distance, commentaires sur une journée, plans types.
+- alerte quand un athlète décroche, cibles ajustées à distance, commentaires sur une journée, plans types ;
+- messagerie en direct avec chaque athlète, et recettes assignées à une date.
+
+**Pour l'administrateur** : gestion des comptes et des rôles.
+
+**Pour tous** : accord explicite avant d'enregistrer des données de santé, export de ses données et suppression du compte.
+
+| Semaine de repas | Liste de courses |
+|---|---|
+| ![Semaine de repas](captures/semaine-de-repas.png) | ![Liste de courses](captures/liste-de-courses.png) |
+
+| Bibliothèque de recettes | Messagerie |
+|---|---|
+| ![Recettes](captures/recettes.png) | ![Messagerie](captures/messagerie.png) |
 
 | Espace coach | Fiche d'un athlète |
 |---|---|
 | ![Espace coach](captures/espace-coach.png) | ![Fiche d'un athlète](captures/fiche-athlete.png) |
 
-L'interface s'adapte au téléphone :
+Le site s'adapte au téléphone. Une application mobile dédiée à l'athlète reprend l'essentiel :
 
-![Version mobile](captures/mobile.png)
+![Application mobile : tableau de bord, scanner et courbe de poids](captures/appli-mobile.png)
+
+*Captures de la version web de l'application mobile, à la taille d'un téléphone.*
 
 *Toutes les personnes affichées sont fictives.*
 
@@ -65,7 +84,7 @@ L'interface s'adapte au téléphone :
 ## Trois choix que je peux expliquer
 
 1. **Déléguer l'authentification à Keycloak** plutôt que la coder : mots de passe, sessions et réinitialisation sont gérés par un outil éprouvé.
-2. **Garder tous les calculs dans l'API.** Le site, et plus tard l'application mobile, affichent les mêmes chiffres, car aucun des deux ne les recalcule.
+2. **Garder tous les calculs dans l'API.** Le site et l'application mobile affichent les mêmes chiffres, car aucun des deux ne les recalcule.
 3. **Tester sur une vraie base PostgreSQL** avec Testcontainers, pas sur une base simulée : les contraintes et les types sont ceux de la production.
 
 ## La suite
@@ -73,10 +92,13 @@ L'interface s'adapte au téléphone :
 - [x] Profil, cibles, journal alimentaire, suivi du poids
 - [x] Espace coach : effectif, alertes, commentaires, plans
 - [x] Administration des comptes
-- [ ] Messagerie coach et athlète
-- [ ] Recettes, planification de la semaine, liste de courses en PDF
-- [ ] Application mobile avec React Native et Expo
-- [ ] Mise en ligne : images Docker, Jenkins, Kubernetes, AWS avec Terraform
+- [x] Messagerie coach et athlète
+- [x] Recettes, planification de la semaine, liste de courses en PDF
+- [x] Données personnelles : accord, export, durées de conservation
+- [x] Images Docker et intégration continue avec GitHub Actions
+- [x] Application mobile avec React Native et Expo : code et tests
+- [ ] Essai de l'application mobile sur un vrai téléphone
+- [ ] Mise en ligne sur AWS, avec une infrastructure décrite en Terraform
 
 ## Auteur
 

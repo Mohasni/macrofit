@@ -23,10 +23,10 @@ Le projet est découpé en quatre lots, du plus indispensable au plus avancé. C
 
 | Lot | Contenu | État |
 |---|---|---|
-| 1. Socle | Comptes, profil, cibles, journal, poids, graphiques | Terminé |
-| 2. Coaching | Invitations, effectif, alertes, commentaires, plans, administration | Presque terminé |
-| 3. Recettes | Création, partage, semaine de repas, liste de courses | À venir |
-| 4. Mobile | Compagnon React Native pour l'athlète | À venir |
+| 1. Socle | Comptes, profil, cibles, journal, poids, graphiques | Codé |
+| 2. Coaching | Invitations, effectif, alertes, commentaires, plans, messagerie, administration | Codé |
+| 3. Recettes | Création, partage, semaine de repas, liste de courses | Codé |
+| 4. Mobile | Compagnon React Native pour l'athlète | Codé, à essayer sur un vrai téléphone |
 
 Chaque user story porte ses critères d'acceptation. Une story n'est finie que si chaque critère est prouvé par un test. Exemple :
 
@@ -52,6 +52,12 @@ erDiagram
     RELATION_COACHING ||--o{ COMMENTAIRE : "permet"
     UTILISATEUR ||--o{ PLAN_TYPE : "crée (coach)"
     PLAN_TYPE ||--o{ ASSIGNATION : "est donné par"
+    UTILISATEUR ||--o{ RECETTE : "crée"
+    RECETTE ||--o{ INGREDIENT : "contient"
+    ALIMENT ||--o{ INGREDIENT : "compose"
+    UTILISATEUR ||--o{ REPAS_PLANIFIE : "prévoit"
+    RELATION_COACHING ||--o| CONVERSATION : "ouvre"
+    CONVERSATION ||--o{ MESSAGE : "contient"
 ```
 
 Trois décisions importantes :

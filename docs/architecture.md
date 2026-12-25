@@ -5,8 +5,10 @@
 ```mermaid
 flowchart LR
     W["Site web<br/>React 19 + TypeScript"] -->|HTTP / JSON| API["API REST<br/>Spring Boot 4"]
-    M["Application mobile<br/>React Native (à venir)"] -.-> API
+    M["Application mobile<br/>React Native + Expo"] -->|HTTP / JSON| API
+    W <-->|messages en direct, WebSocket| API
     W -->|connexion| K["Keycloak<br/>identité et rôles"]
+    M -->|connexion| K
     API -->|vérifie les jetons| K
     API --> DB[("PostgreSQL 17")]
     API -->|recherche, avec cache| OFF["Open Food Facts"]
@@ -34,6 +36,13 @@ flowchart LR
 - **TypeScript strict**, avec des types qui suivent les DTO de l'API. Si un formulaire s'en écarte, la compilation échoue ([extrait](../extraits/front-end/schema.ts)).
 - **TanStack Query** pour les données du serveur, **React Hook Form et Zod** pour les formulaires.
 - **Pages chargées à la demande** : seul le code de l'écran ouvert est téléchargé.
+- **Messagerie en direct** par WebSocket : l'API vérifie l'identité à la connexion, puis l'appartenance à chaque conversation.
+
+## L'application mobile
+
+Elle est faite avec **React Native et Expo**, pour l'athlète seulement. Elle utilise la même API et le même Keycloak que le site, et **ne fait aucun calcul nutritionnel** : à données égales, elle affiche les mêmes chiffres. Les jetons de connexion sont rangés dans le stockage sécurisé du téléphone.
+
+Le code est testé automatiquement. L'essai sur un vrai téléphone reste à faire.
 
 ## La connexion
 
@@ -66,6 +75,12 @@ sequenceDiagram
 | Cache sur Open Food Facts | Réponses plus rapides et moins d'appels à un service public gratuit |
 | Testcontainers | Les tests tournent sur la même base que la production |
 
-## Le déploiement prévu
+## De l'envoi du code à la mise en ligne
 
-Cette partie n'est **pas encore réalisée**. Cible : images Docker construites et analysées par Jenkins, déployées sur Kubernetes chez AWS, avec une infrastructure décrite en Terraform.
+```mermaid
+flowchart LR
+    G["Envoi sur GitHub"] --> T["GitHub Actions<br/>construction et tests"] --> I["Images Docker<br/>API et site"] -.-> A["AWS avec Terraform<br/>(à venir)"]
+```
+
+- **Fait :** à chaque envoi, GitHub Actions construit l'API et le site, lance leurs tests et construit les images Docker. Toute l'application démarre aussi en local avec une seule commande Docker Compose.
+- **À venir :** la mise en ligne sur AWS, avec une infrastructure décrite en Terraform.

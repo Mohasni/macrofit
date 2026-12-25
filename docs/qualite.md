@@ -2,16 +2,20 @@
 
 ## Les tests
 
-Résultats à la fin du sprint 6 (décembre 2026), sans échec :
+Résultats à la fin du sprint 11 (décembre 2026) :
 
 | Niveau | Outil | Nombre | Ce qu'il prouve |
 |---|---|---|---|
-| Unitaire, API | JUnit, Mockito | 203 | Les calculs et les règles |
-| Intégration, API | Testcontainers, MockMvc | 224 | Les routes, les droits et la vraie base |
-| Composants, interface | Vitest, Testing Library | 254 | Les écrans et leurs états |
-| Navigateur | Playwright | 213 | Les parcours complets, sur téléphone et ordinateur |
+| Unitaire, API | JUnit, Mockito | 367 | Les calculs et les règles |
+| Intégration, API | Testcontainers, MockMvc | 475 | Les routes, les droits et la vraie base |
+| Composants, site | Vitest, Testing Library | 697 | Les écrans et leurs états |
+| Écrans et logique, mobile | Jest, Testing Library | 253 | Les écrans de l'application mobile |
+| Navigateur, site | Playwright | 503 | Les parcours complets, sur téléphone et ordinateur |
+| Navigateur, mobile | Playwright | 52 | Les parcours de l'application mobile, dans sa version web |
 
-Chaque fonctionnalité suit le même ordre : API et tests, appel réel, écran, puis vérification dans le navigateur.
+Chaque fonctionnalité suit le même ordre : API et tests, appel réel, écran, puis vérification dans le navigateur. À chaque envoi sur GitHub, l'intégration continue relance les tests de l'API et du site.
+
+**Ce qui n'est pas encore prouvé :** la caméra et la connexion de l'application mobile sur un vrai téléphone.
 
 ## La sécurité
 
@@ -24,6 +28,15 @@ Une application de nutrition traite des données de santé. À la fin de chaque 
 - **Secrets** : aucun secret réel dans le code.
 
 Les rapports détaillés ne sont pas publiés.
+
+## Les données personnelles
+
+- **Accord séparé** : l'athlète accepte le traitement de ses données de santé avant de pouvoir en enregistrer. Il peut retirer cet accord, ce qui efface ces données.
+- **Export et suppression** : chacun peut récupérer ses données ou supprimer son compte.
+- **Durées de conservation** : un compte inactif est supprimé au bout de trois ans, après un email d'avertissement.
+- **Journaux techniques** sans données personnelles.
+
+Les textes juridiques sont des brouillons, à faire valider par un juriste avant la mise en ligne.
 
 ## L'accessibilité
 
