@@ -2,18 +2,20 @@
 
 ## Les tests
 
-Résultats à la fin du sprint 11 (décembre 2026) :
+Résultats au 25 décembre 2026 :
 
 | Niveau | Outil | Nombre | Ce qu'il prouve |
 |---|---|---|---|
-| Unitaire, API | JUnit, Mockito | 367 | Les calculs et les règles |
-| Intégration, API | Testcontainers, MockMvc | 475 | Les routes, les droits et la vraie base |
-| Composants, site | Vitest, Testing Library | 697 | Les écrans et leurs états |
-| Écrans et logique, mobile | Jest, Testing Library | 253 | Les écrans de l'application mobile |
-| Navigateur, site | Playwright | 503 | Les parcours complets, sur téléphone et ordinateur |
+| Unitaire, API | JUnit, Mockito | 374 | Les calculs et les règles |
+| Intégration, API | Testcontainers, MockMvc | 492 | Les routes, les droits et la vraie base |
+| Composants, site | Vitest, Testing Library | 713 | Les écrans et leurs états |
+| Écrans et logique, mobile | Jest, Testing Library | 260 | Les écrans de l'application mobile |
+| Navigateur, site | Playwright | environ 550 | Les parcours complets, sur téléphone et ordinateur |
 | Navigateur, mobile | Playwright | 52 | Les parcours de l'application mobile, dans sa version web |
 
 Chaque fonctionnalité suit le même ordre : API et tests, appel réel, écran, puis vérification dans le navigateur. À chaque envoi sur GitHub, l'intégration continue relance les tests de l'API et du site.
+
+**Tester ne suffit pas.** Tous les tests étaient verts quand j'ai essayé l'application, et j'ai quand même trouvé des défauts : une recette publique introuvable depuis la semaine de repas, une liste de courses juste mais incompréhensible, un export illisible. Chaque retour est devenu une user story, avec ses tests.
 
 **Ce qui n'est pas encore prouvé :** la caméra et la connexion de l'application mobile sur un vrai téléphone.
 
@@ -32,7 +34,7 @@ Les rapports détaillés ne sont pas publiés.
 ## Les données personnelles
 
 - **Accord séparé** : l'athlète accepte le traitement de ses données de santé avant de pouvoir en enregistrer. Il peut retirer cet accord, ce qui efface ces données.
-- **Export et suppression** : chacun peut récupérer ses données ou supprimer son compte.
+- **Export et suppression** : chacun peut récupérer ses données dans un PDF lisible, ou en JSON pour changer d'application, et supprimer son compte.
 - **Durées de conservation** : un compte inactif est supprimé au bout de trois ans, après un email d'avertissement.
 - **Journaux techniques** sans données personnelles.
 

@@ -16,8 +16,8 @@
 |---|---|
 | **Le besoin** | Un sportif veut connaître ses cibles et noter ses repas en quelques secondes ; un coach veut suivre tous ses athlètes au même endroit |
 | **Utilisateurs** | Athlète, coach, administrateur |
-| **Statut** | Application web codée en entier, corrections après essais en cours. Application mobile codée, à essayer sur un vrai téléphone. Pas encore en ligne |
-| **Tests** | 842 côté API, 697 côté site, 253 côté mobile, plus de 550 dans un vrai navigateur (fin du sprint 11, décembre 2026) |
+| **Statut** | Application web codée en entier, corrigée après mes premiers essais. Application mobile codée, à essayer sur un vrai téléphone. Pas encore en ligne |
+| **Tests** | 866 côté API, 713 côté site, 260 côté mobile, environ 600 dans un vrai navigateur (25 décembre 2026) |
 
 ## Stack technique
 
@@ -40,7 +40,8 @@
 - journal par repas, recherche d'aliments dans [Open Food Facts](https://fr.openfoodfacts.org), scan de code-barres, favoris, duplication d'un repas ou d'une journée ;
 - suivi du poids et graphiques sur 7, 30 ou 90 jours, avec les phases d'entraînement affichées derrière les courbes ;
 - recettes personnelles ou publiques, avec notes et valeurs calculées par portion ;
-- semaine de repas à organiser par glisser-déposer, puis liste de courses générée et exportée en PDF.
+- semaine de repas à organiser par glisser-déposer, avec ses recettes et celles de la bibliothèque publique ;
+- liste de courses générée et exportée en PDF, qui explique d'où vient chaque quantité.
 
 **Pour le coach**
 - invitation d'un athlète par email, avec accord obligatoire de l'athlète ;
@@ -50,7 +51,7 @@
 
 **Pour l'administrateur** : gestion des comptes et des rôles.
 
-**Pour tous** : accord explicite avant d'enregistrer des données de santé, export de ses données et suppression du compte.
+**Pour tous** : accord explicite avant d'enregistrer des données de santé, export de ses données dans un PDF lisible (ou en JSON) et suppression du compte.
 
 | Semaine de repas | Liste de courses |
 |---|---|
@@ -95,9 +96,11 @@ Le site s'adapte au téléphone. Une application mobile dédiée à l'athlète r
 - [x] Messagerie coach et athlète
 - [x] Recettes, planification de la semaine, liste de courses en PDF
 - [x] Données personnelles : accord, export, durées de conservation
+- [x] Corrections après mes essais : recettes publiques dans la semaine, liste de courses expliquée, export en PDF, messages plus clairs
 - [x] Images Docker et intégration continue avec GitHub Actions
 - [x] Application mobile avec React Native et Expo : code et tests
 - [ ] Essai de l'application mobile sur un vrai téléphone
+- [ ] Recette finale : comparaison web et mobile, dossier de conception, version 1.0
 - [ ] Mise en ligne sur AWS, avec une infrastructure décrite en Terraform
 
 ## Auteur
